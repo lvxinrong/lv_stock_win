@@ -1,0 +1,21 @@
+CREATE TABLE stock_daily_basic (
+	ts_code VARCHAR(20) NOT NULL COMMENT 'TS代码', 
+	trade_date VARCHAR(8) NOT NULL COMMENT '交易日期', 
+	close NUMERIC(18, 4) COMMENT '当日收盘价', 
+	turnover_rate NUMERIC(18, 4) COMMENT '换手率(%%)', 
+	turnover_rate_f NUMERIC(18, 4) COMMENT '换手率(自由流通股)', 
+	volume_ratio NUMERIC(18, 4) COMMENT '量比', 
+	pe NUMERIC(18, 4) COMMENT '市盈率(总市值/净利润)', 
+	pe_ttm NUMERIC(18, 4) COMMENT '市盈率(TTM)', 
+	pb NUMERIC(18, 4) COMMENT '市净率(总市值/净资产)', 
+	ps NUMERIC(18, 4) COMMENT '市销率', 
+	ps_ttm NUMERIC(18, 4) COMMENT '市销率(TTM)', 
+	dv_ratio NUMERIC(18, 4) COMMENT '股息率(%%)', 
+	dv_ttm NUMERIC(18, 4) COMMENT '股息率(TTM)', 
+	total_share NUMERIC(18, 4) COMMENT '总股本(万股)', 
+	float_share NUMERIC(18, 4) COMMENT '流通股本(万股)', 
+	free_share NUMERIC(18, 4) COMMENT '自由流通股本(万股)', 
+	total_mv NUMERIC(18, 4) COMMENT '总市值(万元)', 
+	circ_mv NUMERIC(18, 4) COMMENT '流通市值(万元)', 
+	CONSTRAINT pk_stock_daily_basic PRIMARY KEY (ts_code, trade_date)
+);

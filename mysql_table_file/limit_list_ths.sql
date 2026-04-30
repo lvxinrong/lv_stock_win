@@ -1,0 +1,21 @@
+CREATE TABLE limit_list_ths (
+	trade_date VARCHAR(8) NOT NULL COMMENT '交易日期', 
+	ts_code VARCHAR(20) NOT NULL COMMENT 'TS代码', 
+	name VARCHAR(50) COMMENT '股票名称', 
+	price NUMERIC(18, 4) COMMENT '涨停/跌停价', 
+	pct_chg NUMERIC(18, 4) COMMENT '涨跌幅(%%)', 
+	open_num NUMERIC(18, 4) COMMENT '开板次数', 
+	lu_desc VARCHAR(200) COMMENT '涨停原因', 
+	limit_type VARCHAR(20) COMMENT '涨停池/跌停池', 
+	tag VARCHAR(50) COMMENT '涨停标签', 
+	status VARCHAR(20) COMMENT '涨停状态', 
+	limit_order NUMERIC(18, 4) COMMENT '封单量', 
+	limit_amount NUMERIC(18, 4) COMMENT '封单金额', 
+	turnover_rate NUMERIC(18, 4) COMMENT '换手率(%%)', 
+	free_float NUMERIC(18, 4) COMMENT '流通市值', 
+	lu_limit_order NUMERIC(18, 4) COMMENT ' Lu封单量', 
+	limit_up_suc_rate NUMERIC(18, 4) COMMENT '涨停成功率', 
+	turnover NUMERIC(18, 4) COMMENT '成交额', 
+	market_type VARCHAR(20) COMMENT '市场类型', 
+	CONSTRAINT pk_limit_list_ths PRIMARY KEY (trade_date, ts_code)
+);
